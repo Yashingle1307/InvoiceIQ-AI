@@ -5,15 +5,15 @@ const About = () => {
   return (
     <section className="max-w-5xl mx-auto px-6 py-16">
       <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">About Finvoice AI</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">About InvoiceIQ AI</h1>
         <p className="text-slate-600 leading-relaxed mb-6">
-          Finvoice AI was built by <strong>Harsimarpreet Singh Sahota</strong> to make invoice management simple and smart using modern AI.
+          InvoiceIQ AI was built by <strong>Harsimarpreet Singh Sahota</strong> to make invoice management simple and smart using modern AI.
           It helps users quickly create, edit and manage invoices, generate payment reminders, and get AI-powered insights — all in one easy-to-use web app.
         </p>
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="p-4 bg-gradient-to-tr from-blue-50 to-white rounded-lg border">
-            <h4 className="font-semibold text-slate-900">Why Finvoice AI?</h4>
+            <h4 className="font-semibold text-slate-900">Why InvoiceIQ AI?</h4>
             <p className="text-sm text-slate-600 mt-2">
               Save time creating invoices, reduce errors with AI parsing, and get reminders & summaries that help you get paid faster.
             </p>

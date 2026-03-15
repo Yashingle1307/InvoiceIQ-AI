@@ -61,7 +61,7 @@ const Footer = () => {
               <div className="w-10 h-10 bg-blue-950 rounded-md flex items-center justify-center">
                 <FileText className="w-5 h-5 text-white" />
               </div>
-              <span className="text-lg font-bold">Finvoice AI</span>
+              <span className="text-lg font-bold">InvoiceIQ AI</span>
             </Link>
             <p className="text-gray-400 max-w-sm">
               Smart, lightning-fast AI invoicing — built to simplify billing, boost productivity, and let you focus on what matters.
@@ -120,7 +120,7 @@ const Footer = () => {
         <div className="border-t border-gray-800 py-6 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-gray-400">
             <p className="text-sm">
-              © 2025 Finvoice AI. Built by Harsimarpreet Singh Sahota.
+              © 2025 InvoiceIQ AI. Built by Harsimarpreet Singh Sahota.
             </p>
 
             <div className="flex items-center space-x-4 mt-3 md:mt-0">

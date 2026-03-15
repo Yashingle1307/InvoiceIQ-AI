@@ -8,7 +8,7 @@ const Terms = () => {
         <h1 className="text-3xl font-extrabold text-slate-900 mb-4">Terms of Service</h1>
 
         <p className="text-slate-600 mb-4">
-          Finvoice AI is provided for learning and demonstration purposes only. It is not a commercial product — there are no payments or subscriptions.
+          InvoiceIQ AI is provided for learning and demonstration purposes only. It is not a commercial product — there are no payments or subscriptions.
         </p>
 
         <p className="text-slate-600 mb-4">

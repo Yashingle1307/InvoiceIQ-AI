@@ -1,4 +1,4 @@
-name: Finvoice AI CI
+name: InvoiceIQ AI CI
 
 on:
   push:

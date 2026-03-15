@@ -11,7 +11,7 @@ const Hero = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
         <div className="text-center max-w-4xl mx-auto">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-blue-950 leading-tight mb-6">
-            Welcome to Finvoice AI — the smarter way to handle your invoices
+            Welcome to InvoiceIQ AI — the smarter way to handle your invoices
           </h1>
           <p className="text-base sm:text-xl text-gray-700 mb-8 leading-relaxed max-w-3xl mx-auto">
             Let our AI create invoices from simple text, generate payment

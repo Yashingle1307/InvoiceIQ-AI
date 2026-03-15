@@ -100,8 +100,8 @@ const DashboardLayout = ({ children, activeMenu }) => {
             </div>
             {!sidebarCollapsed && (
               <span className="text-gray-900 font-bold text-xl">
-                 Finvoice AI
-              </span>
+                  InvoiceIQ AI
+                </span>
             )}
           </Link>
         </div>

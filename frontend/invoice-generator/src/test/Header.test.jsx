@@ -22,9 +22,9 @@ test("Header shows brand and Login + Sign Up links when logged out", () => {
   );
 
   // Brand (adjust if your exact text is different)
-  const brand =
-    screen.queryByText(/finvoice ai/i) ||
-    screen.queryByText(/finvoice/i);
+    const brand =
+      screen.queryByText(/invoiceiq ai/i) ||
+      screen.queryByText(/invoiceiq/i);
   expect(brand).toBeInTheDocument();
 
   // Assert specific links to avoid the 'multiple matches' error

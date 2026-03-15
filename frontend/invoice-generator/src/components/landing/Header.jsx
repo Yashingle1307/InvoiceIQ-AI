@@ -36,7 +36,7 @@ const Header = () => {
               <FileText className="w-4 h-4 text-white" />
             </div>
             <span className="text-xl font-bold text-gray-900">
-               Finvoice AI
+              InvoiceIQ AI
             </span>
           </div>
           <div className="hidden lg:flex lg:items-center lg:space-x-8">
