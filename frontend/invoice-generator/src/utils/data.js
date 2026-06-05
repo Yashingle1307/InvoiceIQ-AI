@@ -27,36 +27,36 @@ export const FEATURES = [
   },
 ];
 
-// export const TESTIMONIALS = [
-//   {
-//     quote:
-//       "InvoiceIQ AI has completely changed the way I create invoices! I just paste my project details and it instantly generates a clean, professional invoice — and it’s 100% free!",
-//     author: "Simrat Singh",
-//     title: "Freelance Graphic Designer",
-//     avatar: "https://placehold.co/100x100/000000/ffffff?text=AK",
-//   },
-//   {
-//     quote:
-//       "This is hands down the best free invoicing tool I’ve ever used. It’s simple, accurate, and saves me so much time every month. InvoiceIQ AI feels like having a smart assistant!",
-//     author: "Ritesh Kumar Verma",
-//     title: "Startup Founder, Delhi",
-//     avatar: "https://placehold.co/100x100/000000/ffffff?text=RV",
-//   },
-//   {
-//     quote:
-//       "I love how user-friendly InvoiceIQ AI is. I just enter my work hours and rates, and the AI does all the math — tax, total, everything. It’s unbelievable that it’s free!",
-//     author: "Simran Gill",
-//     title: "Freelance Content Writer",
-//     avatar: "https://placehold.co/100x100/000000/ffffff?text=SG",
-//   },
-//   {
-//     quote:
-//       "I used to pay for invoice apps, but InvoiceIQ AI gives me everything I need without any cost. The design is beautiful, and it works flawlessly every time!",
-//     author: "Arjun Mehta",
-//     title: "Small Business Owner",
-//     avatar: "https://placehold.co/100x100/000000/ffffff?text=AM",
-//   },
-// ];
+export const TESTIMONIALS = [
+  {
+    quote:
+      "InvoiceIQ AI has completely changed the way I create invoices! I just paste my project details and it instantly generates a clean, professional invoice — and it's 100% free!",
+    author: "Simrat Singh",
+    title: "Freelance Graphic Designer",
+    avatar: "https://placehold.co/100x100/000000/ffffff?text=AK",
+  },
+  {
+    quote:
+      "This is hands down the best free invoicing tool I've ever used. It's simple, accurate, and saves me so much time every month. InvoiceIQ AI feels like having a smart assistant!",
+    author: "Ritesh Kumar Verma",
+    title: "Startup Founder, Delhi",
+    avatar: "https://placehold.co/100x100/000000/ffffff?text=RV",
+  },
+  {
+    quote:
+      "I love how user-friendly InvoiceIQ AI is. I just enter my work hours and rates, and the AI does all the math — tax, total, everything. It's unbelievable that it's free!",
+    author: "Simran Gill",
+    title: "Freelance Content Writer",
+    avatar: "https://placehold.co/100x100/000000/ffffff?text=SG",
+  },
+  {
+    quote:
+      "I used to pay for invoice apps, but InvoiceIQ AI gives me everything I need without any cost. The design is beautiful, and it works flawlessly every time!",
+    author: "Arjun Mehta",
+    title: "Small Business Owner",
+    avatar: "https://placehold.co/100x100/000000/ffffff?text=AM",
+  },
+];
 
 export const FAQS = [
   {

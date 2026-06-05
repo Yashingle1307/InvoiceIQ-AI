@@ -109,7 +109,7 @@ const Footer = () => {
 
             {/* Only LinkedIn Social (per your request) */}
             <div className="mt-4 flex items-center space-x-3">
-              <SocialLink href="https://www.linkedin.com/in/harsimar-sahota">
+              <SocialLink href="https://www.linkedin.com/in/yashingle1307/">
                 <Linkedin className="w-4 h-4" />
               </SocialLink>
             </div>
@@ -120,7 +120,7 @@ const Footer = () => {
         <div className="border-t border-gray-800 py-6 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-gray-400">
             <p className="text-sm">
-              © 2025 InvoiceIQ AI. Built by Harsimarpreet Singh Sahota.
+              © 2025 InvoiceIQ AI. Built by Yash Sanjay Ingle.
             </p>
 
             <div className="flex items-center space-x-4 mt-3 md:mt-0">

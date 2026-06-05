@@ -25,6 +25,10 @@ connectDB();
 // Middleware
 app.use(express.json());
 
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
 // Routes Here
 app.use("/api/auth", authRoutes);
 app.use("/api/invoices", invoiceRoutes);
@@ -32,6 +36,9 @@ app.use("/api/ai", aiRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000;
+if (process.env.NODE_ENV !== "test" && !process.env.JWT_SECRET) {
+  console.warn("Warning: JWT_SECRET is not set in .env — login tokens will not work reliably.");
+}
 if (process.env.NODE_ENV !== "test") {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }

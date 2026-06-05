@@ -3,11 +3,24 @@ const Invoice = require("../models/Invoice");
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+const getModel = () => process.env.GENAI_MODEL || "models/gemini-2.5-flash";
+
+const extractResponseText = (response) => {
+  const text = response?.text;
+  if (typeof text === "string") return text;
+  if (typeof text === "function") return text();
+  throw new Error("Could not extract text from AI response.");
+};
+
 const parseInvoiceFromText = async (req, res) => {
   const { text } = req.body;
 
   if (!text) {
     return res.status(400).json({ message: "Text is required" });
+  }
+
+  if (!process.env.GEMINI_API_KEY) {
+    return res.status(503).json({ message: "AI service is not configured (GEMINI_API_KEY missing)" });
   }
 
   try {
@@ -38,23 +51,12 @@ const parseInvoiceFromText = async (req, res) => {
     `;
 
     const response = await ai.models.generateContent({
-      model: process.env.GENAI_MODEL || "models/gemini-2.5-flash",
+      model: getModel(),
       contents: prompt,
     });
-    
-    const responseText = response.text;
 
-    if (typeof responseText !== 'string') {
-        
-        if(typeof response.text === 'function') {
-            responseText = response.text();
-        } else {
-            throw new Error('Could not extract text from AI response.');
-        }
-    }
-
-    const cleanedJson = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
-    
+    const responseText = extractResponseText(response);
+    const cleanedJson = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
     const parsedData = JSON.parse(cleanedJson);
 
     res.status(200).json(parsedData);
@@ -65,11 +67,14 @@ const parseInvoiceFromText = async (req, res) => {
 };
 
 const generateReminderEmail = async (req, res) => {
-
-    const { invoiceId } = req.body;
+  const { invoiceId } = req.body;
 
   if (!invoiceId) {
     return res.status(400).json({ message: "Invoice ID is required" });
+  }
+
+  if (!process.env.GEMINI_API_KEY) {
+    return res.status(503).json({ message: "AI service is not configured (GEMINI_API_KEY missing)" });
   }
 
   try {
@@ -91,19 +96,18 @@ const generateReminderEmail = async (req, res) => {
     `;
 
     const response = await ai.models.generateContent({
-      model: "models/gemini-2.5-flash",
+      model: getModel(),
       contents: prompt,
     });
 
-    res.status(200).json({ reminderText: response.text });
+    res.status(200).json({ reminderText: extractResponseText(response) });
   } catch (error) {
-    console.error("Error generating remainder email with AI:", error);
-    res.status(500).json({ message: "Failed to parse invoice data from text.", details: error.message });
+    console.error("Error generating reminder email with AI:", error);
+    res.status(500).json({ message: "Failed to generate reminder email.", details: error.message });
   }
 };
 
 const getDashboardSummary = async (req, res) => {
-
   try {
     const invoices = await Invoice.find({ user: req.user.id });
 
@@ -111,20 +115,28 @@ const getDashboardSummary = async (req, res) => {
       return res.status(200).json({ insights: ["No invoice data available to generate insights."] });
     }
 
-    // Process and summarize data
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(200).json({
+        insights: [
+          `You have ${invoices.length} invoice(s) on record.`,
+          "Add GEMINI_API_KEY to enable AI-powered financial insights.",
+        ],
+      });
+    }
+
     const totalInvoices = invoices.length;
-    const paidInvoices = invoices.filter(inv => inv.status === 'Paid');
-    const unpaidInvoices = invoices.filter(inv => inv.status !== 'Paid');
+    const paidInvoices = invoices.filter((inv) => inv.status === "Paid");
+    const unpaidInvoices = invoices.filter((inv) => inv.status !== "Paid");
     const totalRevenue = paidInvoices.reduce((acc, inv) => acc + inv.total, 0);
     const totalOutstanding = unpaidInvoices.reduce((acc, inv) => acc + inv.total, 0);
-    
+
     const dataSummary = `
       - Total number of invoices: ${totalInvoices}
       - Total paid invoices: ${paidInvoices.length}
       - Total unpaid/pending invoices: ${unpaidInvoices.length}
       - Total revenue from paid invoices: ${totalRevenue.toFixed(2)}
       - Total outstanding amount from unpaid/pending invoices: ${totalOutstanding.toFixed(2)}
-      - Recent invoices (last 5): ${invoices.slice(0, 5).map(inv => `Invoice #${inv.invoiceNumber} for ${inv.total.toFixed(2)} with status ${inv.status}`).join(', ')}
+      - Recent invoices (last 5): ${invoices.slice(0, 5).map((inv) => `Invoice #${inv.invoiceNumber} for ${inv.total.toFixed(2)} with status ${inv.status}`).join(", ")}
     `;
 
     const prompt = `
@@ -142,18 +154,18 @@ const getDashboardSummary = async (req, res) => {
     `;
 
     const response = await ai.models.generateContent({
-      model: "models/gemini-2.5-flash",
+      model: getModel(),
       contents: prompt,
     });
 
-    const responseText = response.text;
-    const cleanedJson = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
+    const responseText = extractResponseText(response);
+    const cleanedJson = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
     const parsedData = JSON.parse(cleanedJson);
 
     res.status(200).json(parsedData);
-} catch (error) {
-    console.error("Error dashboard summary with AI:", error);
-    res.status(500).json({ message: "Failed to parse invoice data from text.", details: error.message });
+  } catch (error) {
+    console.error("Error generating dashboard summary with AI:", error);
+    res.status(500).json({ message: "Failed to generate dashboard summary.", details: error.message });
   }
 };
 

@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import axiosInstance from "../utils/axiosInstance";
+import { API_PATHS } from "../utils/apiPaths";
 
 const AuthContext = createContext();
 
@@ -20,18 +22,26 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const checkAuthStatus = async () => {
-     try {
-      const token = localStorage.getItem('token');
-      const userStr = localStorage.getItem('user');
+    try {
+      const token = localStorage.getItem("token");
+      const userStr = localStorage.getItem("user");
 
-      if (token && userStr) {
-        const userData = JSON.parse(userStr);
-        setUser(userData);
-        setIsAuthenticated(true);
+      if (!token || !userStr) {
+        return;
       }
+
+      // Verify token with the same API the app is configured to use
+      const response = await axiosInstance.get(API_PATHS.AUTH.GET_PROFILE);
+      setUser(response.data);
+      setIsAuthenticated(true);
+      localStorage.setItem("user", JSON.stringify(response.data));
     } catch (error) {
-      console.error('Auth check failed:', error);
-      logout();
+      console.error("Auth check failed:", error);
+      localStorage.removeItem("token");
+      localStorage.removeItem("refreshToken");
+      localStorage.removeItem("user");
+      setUser(null);
+      setIsAuthenticated(false);
     } finally {
       setLoading(false);
     }

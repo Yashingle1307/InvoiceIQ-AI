@@ -13,7 +13,7 @@ import { API_PATHS } from "../../utils/apiPaths";
 import { useAuth } from "../../context/AuthContext";
 import axiosInstance from "../../utils/axiosInstance";
 import { useNavigate } from "react-router-dom";
-import { validateEmail, validatePassword } from "../../utils/helper";
+import { validateEmail, validatePassword, getApiErrorMessage } from "../../utils/helper";
 
 
 const SignUp = () => {
@@ -207,11 +207,7 @@ const SignUp = () => {
       }
       
     } catch (err) {
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError("Registration failed. Please try again.");
-      }
+      setError(getApiErrorMessage(err, "Registration failed. Please try again."));
       console.error("API error:", err.response || err);
     } finally {
       setIsLoading(false);

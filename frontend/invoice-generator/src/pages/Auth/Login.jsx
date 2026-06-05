@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -12,11 +13,12 @@ import { API_PATHS } from "../../utils/apiPaths";
 import { useAuth } from "../../context/AuthContext";
 import axiosInstance from "../../utils/axiosInstance";
 import { useNavigate } from "react-router-dom";
-import { validateEmail, validatePassword } from "../../utils/helper";
+import { validateEmail, validatePassword, getApiErrorMessage } from "../../utils/helper";
 
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -34,6 +36,14 @@ const Login = () => {
     email: false,
     password: false,
   });
+
+  useEffect(() => {
+    if (searchParams.get("session") === "expired") {
+      setError(
+        "Your session is invalid or expired. Please sign in again (same API as VITE_API_URL in .env)."
+      );
+    }
+  }, [searchParams]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -119,11 +129,7 @@ const Login = () => {
         setError(response.data.message || "Invalid credentials");
       }
     } catch (err) {
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError("An error occurred during login.");
-      }
+      setError(getApiErrorMessage(err, "An error occurred during login."));
     } finally {
       setIsLoading(false);
     }

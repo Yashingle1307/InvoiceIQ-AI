@@ -10,3 +10,6 @@ if (!global.TextDecoder) {
 }
 
 import '@testing-library/jest-dom';
+
+global.__API_BASE_URL__ =
+  process.env.VITE_API_URL || 'https://finvoice-ai-backend.onrender.com';

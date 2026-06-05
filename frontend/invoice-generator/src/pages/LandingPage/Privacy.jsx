@@ -8,7 +8,7 @@ const Privacy = () => {
         <h1 className="text-3xl font-extrabold text-slate-900 mb-4">Privacy Policy</h1>
 
         <p className="text-slate-600 leading-relaxed mb-4">
-          InvoiceIQ AI is a personal and educational project by Harsimarpreet Singh Sahota. It is designed to demonstrate full-stack development and AI integration skills.
+          InvoiceIQ AI is a personal and educational project by Yash Sanjay Ingle. It is designed to demonstrate full-stack development and AI integration skills.
         </p>
 
         <p className="text-slate-600 leading-relaxed mb-4">

@@ -7,7 +7,7 @@ const About = () => {
       <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">About InvoiceIQ AI</h1>
         <p className="text-slate-600 leading-relaxed mb-6">
-          InvoiceIQ AI was built by <strong>Harsimarpreet Singh Sahota</strong> to make invoice management simple and smart using modern AI.
+          InvoiceIQ AI was built by <strong>Yash Ingle</strong> to make invoice management simple and smart using modern AI.
           It helps users quickly create, edit and manage invoices, generate payment reminders, and get AI-powered insights — all in one easy-to-use web app.
         </p>
 
@@ -32,7 +32,7 @@ const About = () => {
             Try Dashboard
           </Link>
 
-          <a href="https://github.com/your-repo" target="_blank" rel="noopener noreferrer" className="px-6 py-3 border border-slate-200 rounded-xl text-slate-900 hover:bg-slate-50 transition">
+          <a href="https://github.com/Yashingle1307/InvoiceAI" target="_blank" rel="noopener noreferrer" className="px-6 py-3 border border-slate-200 rounded-xl text-slate-900 hover:bg-slate-50 transition">
             View Code on GitHub
           </a>
 

@@ -18,15 +18,23 @@ const protect = async (req, res, next) => {
       // Get user from token
       req.user = await User.findById(decoded.id).select('-password');
 
-      next();
+      if (!req.user) {
+        return res.status(401).json({ message: 'Not authorized, user not found' });
+      }
+
+      return next();
     } catch (error) {
-      return res.status(401).json({ message: 'Not authorized, token failed' });
+      const message =
+        error.name === 'TokenExpiredError'
+          ? 'Session expired. Please log in again.'
+          : error.name === 'JsonWebTokenError'
+            ? 'Invalid session. Please log out and log in again.'
+            : 'Not authorized, token failed';
+      return res.status(401).json({ message });
     }
   }
 
-  if (!token) {
-    return res.status(401).json({ message: 'Not authorized, no token' });
-  }
+  return res.status(401).json({ message: 'Not authorized, no token' });
 };
 
 module.exports = { protect };

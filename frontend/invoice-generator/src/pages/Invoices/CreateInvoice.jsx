@@ -6,6 +6,7 @@ import { Plus, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import moment from "moment";
 import { useAuth } from "../../context/AuthContext";
+import { getApiErrorMessage } from "../../utils/helper";
 
 import InputField from "../../components/ui/InputField";
 import TextareaField from "../../components/ui/TextareaField";
@@ -97,7 +98,9 @@ const CreateInvoice = ({existingInvoice, onSave}) => {
       setFormData((prev) => ({ ...prev, [section]: { ...prev[section], [name]: value } }));
     } else if (index !== undefined) {
       const newItems = [...formData.items];
-      newItems[index] = { ...newItems[index], [name]: value };
+      const numericFields = ["quantity", "unitPrice", "taxPercent"];
+      const parsedValue = numericFields.includes(name) ? Number(value) : value;
+      newItems[index] = { ...newItems[index], [name]: parsedValue };
       setFormData((prev) => ({ ...prev, items: newItems }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
@@ -130,13 +133,51 @@ const CreateInvoice = ({existingInvoice, onSave}) => {
     return { subtotal, taxTotal, total: subtotal + taxTotal };
   })();
 
+  const validateForm = () => {
+    if (!formData.billTo.clientName?.trim()) {
+      return "Client name is required.";
+    }
+    if (!formData.dueDate) {
+      return "Due date is required.";
+    }
+    if (!formData.invoiceNumber?.trim()) {
+      return "Invoice number is still generating. Please wait a moment.";
+    }
+    for (let i = 0; i < formData.items.length; i++) {
+      const item = formData.items[i];
+      if (!String(item.name || "").trim()) {
+        return `Line item ${i + 1}: enter an item name.`;
+      }
+      if (!item.quantity || Number(item.quantity) <= 0) {
+        return `Line item ${i + 1}: quantity must be greater than 0.`;
+      }
+      if (Number(item.unitPrice) < 0 || Number.isNaN(Number(item.unitPrice))) {
+        return `Line item ${i + 1}: enter a valid unit price.`;
+      }
+    }
+    return "";
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const validationError = validateForm();
+    if (validationError) {
+      toast.error(validationError);
+      return;
+    }
+
     setLoading(true);
 
     const itemsWithTotal = formData.items.map((item) => ({
-      ...item,
-      total: (item.quantity || 0) * (item.unitPrice || 0) * (1 + (item.taxPercent || 0) / 100),
+      name: String(item.name).trim(),
+      quantity: Number(item.quantity),
+      unitPrice: Number(item.unitPrice),
+      taxPercent: Number(item.taxPercent) || 0,
+      total:
+        Number(item.quantity) *
+        Number(item.unitPrice) *
+        (1 + (Number(item.taxPercent) || 0) / 100),
     }));
     const finalFormData = { ...formData, items: itemsWithTotal, subtotal, taxTotal, total };
 
@@ -148,7 +189,7 @@ const CreateInvoice = ({existingInvoice, onSave}) => {
         toast.success("Invoice created successfully!");
         navigate("/invoices");
       } catch (error) {
-        toast.error("Failed to create invoice.");
+        toast.error(getApiErrorMessage(error, "Failed to create invoice."));
         console.error(error);
       }
     }

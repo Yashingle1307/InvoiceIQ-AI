@@ -12,34 +12,34 @@ const Contact = () => {
 
         <div className="space-y-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-900 font-semibold">HS</div>
+            <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-900 font-semibold">YI</div>
             <div>
-              <div className="text-sm font-semibold text-slate-900">Harsimarpreet Singh Sahota</div>
+              <div className="text-sm font-semibold text-slate-900">Yash Sanjay Ingle</div>
               <div className="text-sm text-slate-500">Creator & Developer</div>
             </div>
           </div>
 
           <div className="bg-slate-50 p-4 rounded-lg">
             <p className="text-sm text-slate-700">Email</p>
-            <a href="mailto:harsimar1288@gmail.com" className="text-blue-900 font-medium hover:underline">
-              harsimar1288@gmail.com
+            <a href="mailto:yashingle1307@gmail.com" className="text-blue-900 font-medium hover:underline">
+              yashingle1307@gmail.com
             </a>
           </div>
 
           <div className="bg-slate-50 p-4 rounded-lg">
             <p className="text-sm text-slate-700">Location</p>
-            <div className="text-slate-600">YYC</div>
+            <div className="text-slate-600">Pune, Maharashtra, India</div>
           </div>
         </div>
 
         <div className="mt-8 flex gap-3">
-          <a href="mailto:harsimar1288@gmail.com" className="px-5 py-3 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-lg">
+          <a href="mailto:yashingle1307@gmail.com" className="px-5 py-3 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-lg">
             Email Me
           </a>
-          <a href="https://linkedin.com/in/harsimar-sahota" target="_blank" rel="noopener noreferrer" className="px-5 py-3 border rounded-lg text-slate-700">
+          <a href="https://www.linkedin.com/in/yashingle1307/" target="_blank" rel="noopener noreferrer" className="px-5 py-3 border rounded-lg text-slate-700">
             LinkedIn
           </a>
-          <a href="https://github.com/Harsimar-Sahota" target="_blank" rel="noopener noreferrer" className="px-5 py-3 border rounded-lg text-slate-700">
+          <a href="https://github.com/Yashingle1307" target="_blank" rel="noopener noreferrer" className="px-5 py-3 border rounded-lg text-slate-700">
             GitHub
           </a>
         </div>
